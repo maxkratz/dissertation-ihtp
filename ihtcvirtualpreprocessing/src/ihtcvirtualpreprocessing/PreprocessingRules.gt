@@ -106,6 +106,7 @@ rule assignPatientToRoom {
 		.isSelected := false
 		.preselected := false
 		++ - requires_virtualWorkloadToCapacity -> vexist
+		++ - root -> vnew
 	}
 	
 	s : Shift {
@@ -169,7 +170,10 @@ rule extendPatientStay {
 		- shift -> prevs
 		++ - enables_virtualShiftToWorkload -> vnew
 		// Explicitly set the opposite edge
+		- root -> root
 	}
+	
+	root : VirtualShiftToWorkload
 	
 	prevs : Shift {
 		- next -> nexts
@@ -189,6 +193,7 @@ rule extendPatientStay {
 		.isSelected := false
 		.preselected := false
 		++ - requires_virtualShiftToWorkload -> prevvsw
+		++ - root -> root
 	}
 
 	# p.isOccupant == false
