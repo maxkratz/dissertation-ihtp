@@ -19,6 +19,20 @@ pattern findNonOccupant {
 	# p.isOccupant == false
 }
 
+pattern findOccupant {
+	p : Patient {
+		- firstWorkload -> w
+	}
+	
+	w : Workload {
+		- virtualShift -> vsw
+	}
+	
+	vsw : VirtualShiftToWorkload
+	
+	# p.isOccupant == true
+}
+
 pattern findExtendingShiftToWorkload {
 	prevvsw : VirtualShiftToWorkload {
 		- enables_virtualShiftToWorkload -> nextvsw
@@ -27,11 +41,6 @@ pattern findExtendingShiftToWorkload {
 	nextvsw : VirtualShiftToWorkload {
 		- requires_virtualShiftToWorkload -> prevvsw
 	}
-}
-
-pattern findVirtualNodesForOccupant {
-	vsw : VirtualShiftToWorkload
-	# vsw.preselected == true
 }
 
 // SCP.1-3: Rule that selects an operation day for a patient.
@@ -426,8 +435,8 @@ constraint with Patient {
 // Virtual Constraints
 //
 
-// V1: All virtual nodes of occupants are selected
-constraint with findVirtualNodesForOccupant {
+// V1: The first virtual node of occupants gets selected
+constraint with findOccupant {
 	context.nodes.vsw.root.variables.isSelected == 1
 }
 
