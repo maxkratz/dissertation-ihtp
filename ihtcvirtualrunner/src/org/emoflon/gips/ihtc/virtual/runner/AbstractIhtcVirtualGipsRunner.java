@@ -373,6 +373,7 @@ public abstract class AbstractIhtcVirtualGipsRunner {
 		gipsApi.getSelectedOperationDay().getNonZeroVariableMappings().forEach(m -> {
 			m.getMatch().getVopc().setIsSelected(true);
 			m.getMatch().getVwc().setIsSelected(true);
+			m.getMatch().getVwop().setIsSelected(true);
 		});
 //		gipsApi.getSelectedShiftToRoster().getNonZeroVariableMappings().forEach(m -> {
 //			m.getMatch().getVsr().setIsSelected(true);
