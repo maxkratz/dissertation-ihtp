@@ -238,14 +238,15 @@ public class IhtcVirtualGipsRunner extends AbstractIhtcVirtualGipsRunner {
 
 			observer.singleMeasurement("Eval", "EXPORT", () -> {
 				if (postProc) {
-					observer.singleMeasurement("Eval", "POSTPROC", () -> {
-						if (verbose) {
-							logger.info("=> Start post-processing GT.");
-						}
-						postprocess(gipsOutputPath, postProcOutputPath);
-					});
-					logObserverMeasurement("POSTPROC", verbose, observer.getStageMeasurements("Eval"));
-					exportToJson(postProcOutputPath, outputPath);
+					throw new UnsupportedOperationException("Not yet implemented for single variable ladders.");
+//					observer.singleMeasurement("Eval", "POSTPROC", () -> {
+//						if (verbose) {
+//							logger.info("=> Start post-processing GT.");
+//						}
+//						postprocess(gipsOutputPath, postProcOutputPath);
+//					});
+//					logObserverMeasurement("POSTPROC", verbose, observer.getStageMeasurements("Eval"));
+//					exportToJson(postProcOutputPath, outputPath);
 				} else {
 					if (verbose) {
 						logger.info("=> Skipped post-processing GT.");
