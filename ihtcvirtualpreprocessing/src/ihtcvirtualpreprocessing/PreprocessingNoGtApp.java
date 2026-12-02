@@ -324,6 +324,7 @@ public class PreprocessingNoGtApp {
 										v.getRequires_virtualWorkloadToCapacity()
 												.addAll(patient.getFirstWorkload().getVirtualCapacity().stream().filter(
 														vwc -> vwc.getCapacity().getDay() == v.getShift().getShiftNo() / 3).toList());
+										v.setRoot(v);
 										patient.getFirstWorkload().getVirtualCapacity().stream().filter(
 												vwc -> vwc.getCapacity().getDay() == v.getShift().getShiftNo() / 3).toList()
 												.forEach(vc -> {
@@ -395,6 +396,7 @@ public class PreprocessingNoGtApp {
 			vNew.setRequires_virtualShiftToWorkload(v);
 			v.setEnables_virtualShiftToWorkload(vNew);
 			s.getVirtualWorkload().add(vNew);
+			v.setRoot(initV);
 			w = (Workload) w.getNext();
 			s = (Shift) s.getNext();
 			v = vNew;
