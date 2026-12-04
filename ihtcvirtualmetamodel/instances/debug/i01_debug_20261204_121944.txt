@@ -1,0 +1,853 @@
+Occupant a0: 
+	First shift is assigned correctly. 
+
+Occupant a1: 
+	First shift is assigned correctly. 
+
+Occupant a2: 
+	First shift is assigned correctly. 
+
+Patient p00: optional, age group = 2, Gender = A
+	Was assigned to room r2 on shift 27. 
+	The operation by surgeon s0 is scheduled in OT t0 on day 9. 
+
+Patient p01: optional, age group = 2, Gender = B
+	Was not scheduled. 
+
+Patient p02: optional, age group = 2, Gender = B
+	Was not scheduled. 
+
+Patient p03: optional, age group = 1, Gender = A
+	Was assigned to room r1 on shift 9. 
+	The operation by surgeon s0 is scheduled in OT t0 on day 3. 
+
+Patient p04: optional, age group = 2, Gender = A
+	Was not scheduled. 
+
+Patient p05: optional, age group = 2, Gender = B
+	Was assigned to room r0 on shift 24. 
+	The operation by surgeon s0 is scheduled in OT t0 on day 8. 
+
+Patient p06: optional, age group = 1, Gender = B
+	Was not scheduled. 
+
+Patient p07: optional, age group = 2, Gender = A
+	Was assigned to room r2 on shift 27. 
+	The operation by surgeon s0 is scheduled in OT t0 on day 9. 
+
+Patient p08: optional, age group = 2, Gender = B
+	Was assigned to room r3 on shift 24. 
+	The operation by surgeon s0 is scheduled in OT t0 on day 8. 
+
+Patient p09: optional, age group = 2, Gender = B
+	Was not scheduled. 
+
+Patient p10: optional, age group = 2, Gender = A
+	Was assigned to room r0 on shift 6. 
+	The operation by surgeon s0 is scheduled in OT t0 on day 2. 
+
+Patient p11: optional, age group = 2, Gender = B
+	Was assigned to room r3 on shift 6. 
+	The operation by surgeon s0 is scheduled in OT t0 on day 2. 
+
+Patient p12: optional, age group = 2, Gender = B
+	Was assigned to room r3 on shift 30. 
+	The operation by surgeon s0 is scheduled in OT t1 on day 10. 
+
+Patient p13: optional, age group = 2, Gender = A
+	Was assigned to room r1 on shift 36. 
+	The operation by surgeon s0 is scheduled in OT t1 on day 12. 
+
+Patient p14: optional, age group = 2, Gender = A
+	Was assigned to room r0 on shift 9. 
+	The operation by surgeon s0 is scheduled in OT t0 on day 3. 
+
+Patient p15: optional, age group = 2, Gender = A
+	Was assigned to room r0 on shift 6. 
+	The operation by surgeon s0 is scheduled in OT t0 on day 2. 
+
+Patient p16: optional, age group = 2, Gender = A
+	Was not scheduled. 
+
+Patient p17: optional, age group = 2, Gender = B
+	Was assigned to room r3 on shift 6. 
+	The operation by surgeon s0 is scheduled in OT t0 on day 2. 
+
+Patient p18: optional, age group = 2, Gender = B
+	Was assigned to room r0 on shift 30. 
+	The operation by surgeon s0 is scheduled in OT t1 on day 10. 
+
+Patient p19: optional, age group = 2, Gender = B
+	Was assigned to room r3 on shift 21. 
+	The operation by surgeon s0 is scheduled in OT t1 on day 7. 
+
+Patient p20: optional, age group = 2, Gender = A
+	Was not scheduled. 
+
+Patient p21: optional, age group = 1, Gender = A
+	Was assigned to room r1 on shift 12. 
+	The operation by surgeon s0 is scheduled in OT t1 on day 4. 
+
+Patient p22: optional, age group = 2, Gender = B
+	Was assigned to room r0 on shift 21. 
+	The operation by surgeon s0 is scheduled in OT t1 on day 7. 
+
+Patient p23: optional, age group = 2, Gender = B
+	Was assigned to room r0 on shift 21. 
+	The operation by surgeon s0 is scheduled in OT t1 on day 7. 
+
+Patient p24: optional, age group = 2, Gender = A
+	Was assigned to room r1 on shift 30. 
+	The operation by surgeon s0 is scheduled in OT t1 on day 10. 
+
+Patient p25: optional, age group = 2, Gender = A
+	Was not scheduled. 
+
+Patient p26: optional, age group = 2, Gender = B
+	Was assigned to room r2 on shift 9. 
+	The operation by surgeon s0 is scheduled in OT t0 on day 3. 
+
+Patient p27: optional, age group = 2, Gender = B
+	Was assigned to room r2 on shift 12. 
+	The operation by surgeon s0 is scheduled in OT t1 on day 4. 
+
+Room r0: capacity = 3
+	Day 0: 
+		Patient a1 with age group 2 and gender B
+		Patient a2 with age group 2 and gender B
+	Day 1: 
+		Patient a1 with age group 2 and gender B
+		Patient a2 with age group 2 and gender B
+	Day 2: 
+		Patient p10 with age group 2 and gender A
+		Patient p15 with age group 2 and gender A
+	Day 3: 
+		Patient p14 with age group 2 and gender A
+		Patient p10 with age group 2 and gender A
+		Patient p15 with age group 2 and gender A
+	Day 4: 
+		Patient p10 with age group 2 and gender A
+		Patient p15 with age group 2 and gender A
+		Patient p14 with age group 2 and gender A
+	Day 5: 
+		Patient p15 with age group 2 and gender A
+		Patient p14 with age group 2 and gender A
+	Day 6: 
+		Patient p14 with age group 2 and gender A
+	Day 7: 
+		Patient p22 with age group 2 and gender B
+		Patient p23 with age group 2 and gender B
+	Day 8: 
+		Patient p05 with age group 2 and gender B
+		Patient p22 with age group 2 and gender B
+		Patient p23 with age group 2 and gender B
+	Day 9: 
+		Patient p22 with age group 2 and gender B
+		Patient p23 with age group 2 and gender B
+		Patient p05 with age group 2 and gender B
+	Day 10: 
+		Patient p18 with age group 2 and gender B
+		Patient p23 with age group 2 and gender B
+		Patient p05 with age group 2 and gender B
+	Day 11: 
+		Patient p23 with age group 2 and gender B
+		Patient p05 with age group 2 and gender B
+		Patient p18 with age group 2 and gender B
+	Day 12: 
+		Patient p23 with age group 2 and gender B
+		Patient p05 with age group 2 and gender B
+		Patient p18 with age group 2 and gender B
+	Day 13: 
+		Patient p05 with age group 2 and gender B
+		Patient p18 with age group 2 and gender B
+	
+Room r1: capacity = 2
+	Day 3: 
+		Patient p03 with age group 1 and gender A
+	Day 4: 
+		Patient p21 with age group 1 and gender A
+		Patient p03 with age group 1 and gender A
+	Day 5: 
+		Patient p03 with age group 1 and gender A
+		Patient p21 with age group 1 and gender A
+	Day 6: 
+		Patient p03 with age group 1 and gender A
+		Patient p21 with age group 1 and gender A
+	Day 7: 
+		Patient p21 with age group 1 and gender A
+	Day 8: 
+		Patient p21 with age group 1 and gender A
+	Day 9: 
+		Patient p21 with age group 1 and gender A
+	Day 10: 
+		Patient p24 with age group 2 and gender A
+	Day 11: 
+		Patient p24 with age group 2 and gender A
+	Day 12: 
+		Patient p13 with age group 2 and gender A
+		Patient p24 with age group 2 and gender A
+	Day 13: 
+		Patient p24 with age group 2 and gender A
+		Patient p13 with age group 2 and gender A
+	
+Room r2: capacity = 2
+	Day 3: 
+		Patient p26 with age group 2 and gender B
+	Day 4: 
+		Patient p27 with age group 2 and gender B
+		Patient p26 with age group 2 and gender B
+	Day 5: 
+		Patient p26 with age group 2 and gender B
+		Patient p27 with age group 2 and gender B
+	Day 6: 
+		Patient p26 with age group 2 and gender B
+		Patient p27 with age group 2 and gender B
+	Day 7: 
+		Patient p26 with age group 2 and gender B
+		Patient p27 with age group 2 and gender B
+	Day 9: 
+		Patient p00 with age group 2 and gender A
+		Patient p07 with age group 2 and gender A
+	Day 10: 
+		Patient p00 with age group 2 and gender A
+		Patient p07 with age group 2 and gender A
+	Day 11: 
+		Patient p00 with age group 2 and gender A
+		Patient p07 with age group 2 and gender A
+	Day 12: 
+		Patient p00 with age group 2 and gender A
+		Patient p07 with age group 2 and gender A
+	Day 13: 
+		Patient p00 with age group 2 and gender A
+	
+Room r3: capacity = 2
+	Day 0: 
+		Patient a0 with age group 1 and gender B
+	Day 2: 
+		Patient p11 with age group 2 and gender B
+		Patient p17 with age group 2 and gender B
+	Day 3: 
+		Patient p11 with age group 2 and gender B
+		Patient p17 with age group 2 and gender B
+	Day 4: 
+		Patient p11 with age group 2 and gender B
+		Patient p17 with age group 2 and gender B
+	Day 5: 
+		Patient p11 with age group 2 and gender B
+		Patient p17 with age group 2 and gender B
+	Day 6: 
+		Patient p11 with age group 2 and gender B
+	Day 7: 
+		Patient p19 with age group 2 and gender B
+		Patient p11 with age group 2 and gender B
+	Day 8: 
+		Patient p08 with age group 2 and gender B
+		Patient p19 with age group 2 and gender B
+	Day 9: 
+		Patient p19 with age group 2 and gender B
+		Patient p08 with age group 2 and gender B
+	Day 10: 
+		Patient p12 with age group 2 and gender B
+		Patient p08 with age group 2 and gender B
+	Day 11: 
+		Patient p08 with age group 2 and gender B
+		Patient p12 with age group 2 and gender B
+	Day 12: 
+		Patient p08 with age group 2 and gender B
+		Patient p12 with age group 2 and gender B
+	Day 13: 
+		Patient p12 with age group 2 and gender B
+	
+Surgeon s0: 
+	Day 2: 
+		Operates p10, p11, p15, p17 in t0
+		Available operation time = 600, Scheduled operation time = 600
+	Day 3: 
+		Operates p03, p14, p26 in t0
+		Available operation time = 480, Scheduled operation time = 480
+	Day 4: 
+		Operates p21, p27 in t1
+		Available operation time = 480, Scheduled operation time = 480
+	Day 7: 
+		Operates p19, p22, p23 in t1
+		Available operation time = 480, Scheduled operation time = 480
+	Day 8: 
+		Operates p05, p08 in t0
+		Available operation time = 600, Scheduled operation time = 600
+	Day 9: 
+		Operates p00, p07 in t0
+		Available operation time = 480, Scheduled operation time = 480
+	Day 10: 
+		Operates p12, p18, p24 in t1
+		Available operation time = 600, Scheduled operation time = 600
+	Day 12: 
+		Operates p13 in t1
+		Available operation time = 360, Scheduled operation time = 300
+	
+OT t0: 
+	Day 2: 
+		Available capacity = 600, Scheduled operations = 600
+	Day 3: 
+		Available capacity = 600, Scheduled operations = 480
+	Day 8: 
+		Available capacity = 720, Scheduled operations = 600
+	Day 9: 
+		Available capacity = 480, Scheduled operations = 480
+	
+OT t1: 
+	Day 4: 
+		Available capacity = 720, Scheduled operations = 480
+	Day 7: 
+		Available capacity = 600, Scheduled operations = 480
+	Day 10: 
+		Available capacity = 600, Scheduled operations = 600
+	Day 12: 
+		Available capacity = 600, Scheduled operations = 300
+	
+Nurse n00: Skill level 2
+	Roster 1: Maximum workload = 15 Assigned workload = 4
+		Room r0: 
+			Patient a1: workload = 1, min skill = 2
+			Patient a2: workload = 2, min skill = 0
+		Room r3: 
+			Patient a0: workload = 1, min skill = 2
+	Roster 6: Maximum workload = 15 Assigned workload = 5
+		Room r0: 
+			Patient p10: workload = 2, min skill = 0
+			Patient p15: workload = 3, min skill = 0
+	Roster 9: Maximum workload = 15 Assigned workload = 15
+		Room r0: 
+			Patient p14: workload = 3, min skill = 2
+			Patient p10: workload = 2, min skill = 1
+			Patient p15: workload = 2, min skill = 1
+		Room r2: 
+			Patient p26: workload = 3, min skill = 1
+		Room r3: 
+			Patient p11: workload = 3, min skill = 0
+			Patient p17: workload = 2, min skill = 2
+	Roster 13: Maximum workload = 15 Assigned workload = 14
+		Room r1: 
+			Patient p03: workload = 3, min skill = 0
+			Patient p21: workload = 2, min skill = 0
+		Room r2: 
+			Patient p26: workload = 3, min skill = 2
+			Patient p27: workload = 2, min skill = 1
+		Room r3: 
+			Patient p11: workload = 2, min skill = 0
+			Patient p17: workload = 2, min skill = 1
+	Roster 16: Maximum workload = 5 Assigned workload = 5
+		Room r2: 
+			Patient p26: workload = 2, min skill = 2
+			Patient p27: workload = 3, min skill = 2
+	Roster 20: Maximum workload = 15 Assigned workload = 4
+		Room r0: 
+			Patient p14: workload = 2, min skill = 0
+		Room r2: 
+			Patient p26: workload = 1, min skill = 1
+			Patient p27: workload = 1, min skill = 0
+	Roster 24: Maximum workload = 15 Assigned workload = 11
+		Room r0: 
+			Patient p05: workload = 2, min skill = 1
+			Patient p22: workload = 2, min skill = 0
+			Patient p23: workload = 2, min skill = 0
+		Room r3: 
+			Patient p08: workload = 2, min skill = 2
+			Patient p19: workload = 3, min skill = 1
+	Roster 28: Maximum workload = 5 Assigned workload = 5
+		Room r1: 
+			Patient p21: workload = 1, min skill = 2
+		Room r3: 
+			Patient p19: workload = 2, min skill = 2
+			Patient p08: workload = 2, min skill = 1
+	Roster 31: Maximum workload = 15 Assigned workload = 14
+		Room r0: 
+			Patient p23: workload = 2, min skill = 1
+			Patient p05: workload = 3, min skill = 2
+			Patient p18: workload = 3, min skill = 0
+		Room r1: 
+			Patient p24: workload = 2, min skill = 1
+		Room r3: 
+			Patient p08: workload = 2, min skill = 2
+			Patient p12: workload = 2, min skill = 0
+	Roster 34: Maximum workload = 15 Assigned workload = 13
+		Room r1: 
+			Patient p24: workload = 3, min skill = 1
+		Room r2: 
+			Patient p00: workload = 2, min skill = 2
+			Patient p07: workload = 2, min skill = 2
+		Room r3: 
+			Patient p08: workload = 3, min skill = 2
+			Patient p12: workload = 3, min skill = 2
+	Roster 37: Maximum workload = 5 Assigned workload = 5
+		Room r3: 
+			Patient p08: workload = 2, min skill = 2
+			Patient p12: workload = 3, min skill = 2
+	=> Skill difference = 0
+
+Nurse n01: Skill level 1
+	Roster 6: Maximum workload = 12 Assigned workload = 4
+		Room r3: 
+			Patient p11: workload = 2, min skill = 0
+			Patient p17: workload = 2, min skill = 1
+	Roster 9: Maximum workload = 12 Assigned workload = 3
+		Room r1: 
+			Patient p03: workload = 3, min skill = 0
+	Roster 14: Maximum workload = 12 Assigned workload = 11
+		Room r0: 
+			Patient p10: workload = 1, min skill = 0
+			Patient p15: workload = 1, min skill = 0
+			Patient p14: workload = 2, min skill = 0
+		Room r1: 
+			Patient p03: workload = 2, min skill = 0
+			Patient p21: workload = 1, min skill = 1
+		Room r3: 
+			Patient p11: workload = 2, min skill = 1
+			Patient p17: workload = 2, min skill = 0
+	Roster 17: Maximum workload = 12 Assigned workload = 8
+		Room r0: 
+			Patient p15: workload = 2, min skill = 0
+			Patient p14: workload = 1, min skill = 1
+		Room r1: 
+			Patient p03: workload = 1, min skill = 0
+			Patient p21: workload = 1, min skill = 1
+		Room r3: 
+			Patient p11: workload = 2, min skill = 1
+			Patient p17: workload = 1, min skill = 0
+	Roster 20: Maximum workload = 12 Assigned workload = 4
+		Room r1: 
+			Patient p03: workload = 1, min skill = 0
+			Patient p21: workload = 2, min skill = 0
+		Room r3: 
+			Patient p11: workload = 1, min skill = 0
+	Roster 25: Maximum workload = 12 Assigned workload = 3
+		Room r1: 
+			Patient p21: workload = 3, min skill = 0
+	Roster 28: Maximum workload = 12 Assigned workload = 4
+		Room r2: 
+			Patient p00: workload = 2, min skill = 1
+			Patient p07: workload = 2, min skill = 1
+	Roster 32: Maximum workload = 12 Assigned workload = 5
+		Room r2: 
+			Patient p00: workload = 2, min skill = 1
+			Patient p07: workload = 1, min skill = 0
+		Room r3: 
+			Patient p08: workload = 1, min skill = 0
+			Patient p12: workload = 1, min skill = 1
+	Roster 35: Maximum workload = 12 Assigned workload = 4
+		Room r1: 
+			Patient p24: workload = 2, min skill = 0
+		Room r3: 
+			Patient p08: workload = 1, min skill = 0
+			Patient p12: workload = 1, min skill = 0
+	Roster 38: Maximum workload = 12 Assigned workload = 9
+		Room r1: 
+			Patient p24: workload = 1, min skill = 0
+			Patient p13: workload = 1, min skill = 0
+		Room r2: 
+			Patient p00: workload = 2, min skill = 1
+			Patient p07: workload = 2, min skill = 0
+		Room r3: 
+			Patient p08: workload = 2, min skill = 0
+			Patient p12: workload = 1, min skill = 0
+	Roster 41: Maximum workload = 12 Assigned workload = 5
+		Room r1: 
+			Patient p24: workload = 2, min skill = 0
+			Patient p13: workload = 2, min skill = 0
+		Room r3: 
+			Patient p12: workload = 1, min skill = 0
+	=> Skill difference = 0
+
+Nurse n02: Skill level 0
+	Roster 0: Maximum workload = 10 Assigned workload = 1
+		Room r3: 
+			Patient a0: workload = 1, min skill = 1
+	Roster 7: Maximum workload = 10 Assigned workload = 5
+		Room r0: 
+			Patient p10: workload = 3, min skill = 1
+			Patient p15: workload = 2, min skill = 1
+	Roster 10: Maximum workload = 10 Assigned workload = 9
+		Room r0: 
+			Patient p10: workload = 3, min skill = 0
+			Patient p15: workload = 2, min skill = 0
+			Patient p14: workload = 2, min skill = 0
+		Room r1: 
+			Patient p03: workload = 2, min skill = 0
+	Roster 13: Maximum workload = 10 Assigned workload = 8
+		Room r0: 
+			Patient p10: workload = 3, min skill = 0
+			Patient p15: workload = 2, min skill = 0
+			Patient p14: workload = 3, min skill = 0
+	Roster 16: Maximum workload = 10 Assigned workload = 3
+		Room r1: 
+			Patient p03: workload = 1, min skill = 0
+			Patient p21: workload = 2, min skill = 0
+	Roster 19: Maximum workload = 10 Assigned workload = 5
+		Room r0: 
+			Patient p14: workload = 2, min skill = 0
+		Room r1: 
+			Patient p03: workload = 1, min skill = 0
+			Patient p21: workload = 2, min skill = 1
+	Roster 27: Maximum workload = 10 Assigned workload = 3
+		Room r1: 
+			Patient p21: workload = 3, min skill = 0
+	Roster 33: Maximum workload = 10 Assigned workload = 6
+		Room r2: 
+			Patient p00: workload = 3, min skill = 2
+			Patient p07: workload = 3, min skill = 0
+	Roster 39: Maximum workload = 10 Assigned workload = 6
+		Room r2: 
+			Patient p00: workload = 3, min skill = 2
+		Room r3: 
+			Patient p12: workload = 3, min skill = 1
+	=> Skill difference = 9
+
+Nurse n03: Skill level 0
+	Roster 2: Maximum workload = 10 Assigned workload = 1
+		Room r3: 
+			Patient a0: workload = 1, min skill = 0
+	Roster 15: Maximum workload = 10 Assigned workload = 4
+		Room r1: 
+			Patient p03: workload = 1, min skill = 0
+			Patient p21: workload = 3, min skill = 0
+	Roster 26: Maximum workload = 10 Assigned workload = 2
+		Room r1: 
+			Patient p21: workload = 2, min skill = 0
+	Roster 30: Maximum workload = 10 Assigned workload = 8
+		Room r0: 
+			Patient p18: workload = 2, min skill = 0
+			Patient p23: workload = 2, min skill = 2
+			Patient p05: workload = 2, min skill = 0
+		Room r1: 
+			Patient p24: workload = 2, min skill = 0
+	Roster 33: Maximum workload = 10 Assigned workload = 10
+		Room r0: 
+			Patient p23: workload = 3, min skill = 2
+			Patient p05: workload = 3, min skill = 1
+			Patient p18: workload = 2, min skill = 1
+		Room r1: 
+			Patient p24: workload = 2, min skill = 0
+	Roster 36: Maximum workload = 10 Assigned workload = 8
+		Room r0: 
+			Patient p23: workload = 3, min skill = 1
+			Patient p05: workload = 3, min skill = 1
+			Patient p18: workload = 2, min skill = 0
+	Roster 39: Maximum workload = 10 Assigned workload = 4
+		Room r1: 
+			Patient p24: workload = 2, min skill = 2
+			Patient p13: workload = 2, min skill = 0
+	=> Skill difference = 10
+
+Nurse n04: Skill level 2
+	Roster 2: Maximum workload = 15 Assigned workload = 2
+		Room r0: 
+			Patient a1: workload = 1, min skill = 0
+			Patient a2: workload = 1, min skill = 1
+	Roster 5: Maximum workload = 15 Assigned workload = 2
+		Room r0: 
+			Patient a1: workload = 1, min skill = 0
+			Patient a2: workload = 1, min skill = 0
+	Roster 8: Maximum workload = 5 Assigned workload = 2
+		Room r3: 
+			Patient p11: workload = 1, min skill = 0
+			Patient p17: workload = 1, min skill = 1
+	Roster 11: Maximum workload = 15 Assigned workload = 11
+		Room r0: 
+			Patient p10: workload = 2, min skill = 1
+			Patient p15: workload = 2, min skill = 0
+			Patient p14: workload = 1, min skill = 1
+		Room r1: 
+			Patient p03: workload = 2, min skill = 1
+		Room r2: 
+			Patient p26: workload = 2, min skill = 0
+		Room r3: 
+			Patient p11: workload = 1, min skill = 0
+			Patient p17: workload = 1, min skill = 0
+	Roster 15: Maximum workload = 15 Assigned workload = 12
+		Room r0: 
+			Patient p15: workload = 3, min skill = 2
+			Patient p14: workload = 2, min skill = 2
+		Room r2: 
+			Patient p26: workload = 2, min skill = 1
+			Patient p27: workload = 2, min skill = 2
+		Room r3: 
+			Patient p11: workload = 2, min skill = 0
+			Patient p17: workload = 1, min skill = 1
+	Roster 18: Maximum workload = 15 Assigned workload = 14
+		Room r0: 
+			Patient p14: workload = 1, min skill = 1
+		Room r1: 
+			Patient p03: workload = 2, min skill = 2
+			Patient p21: workload = 2, min skill = 0
+		Room r2: 
+			Patient p26: workload = 3, min skill = 1
+			Patient p27: workload = 3, min skill = 1
+		Room r3: 
+			Patient p11: workload = 3, min skill = 0
+	Roster 25: Maximum workload = 15 Assigned workload = 10
+		Room r0: 
+			Patient p22: workload = 2, min skill = 1
+			Patient p23: workload = 3, min skill = 0
+			Patient p05: workload = 2, min skill = 1
+		Room r3: 
+			Patient p19: workload = 1, min skill = 1
+			Patient p08: workload = 2, min skill = 2
+	Roster 29: Maximum workload = 15 Assigned workload = 12
+		Room r0: 
+			Patient p22: workload = 2, min skill = 1
+			Patient p23: workload = 1, min skill = 0
+			Patient p05: workload = 1, min skill = 1
+		Room r1: 
+			Patient p21: workload = 2, min skill = 0
+		Room r2: 
+			Patient p00: workload = 1, min skill = 1
+			Patient p07: workload = 2, min skill = 0
+		Room r3: 
+			Patient p19: workload = 2, min skill = 1
+			Patient p08: workload = 1, min skill = 0
+	Roster 32: Maximum workload = 5 Assigned workload = 5
+		Room r0: 
+			Patient p23: workload = 1, min skill = 1
+			Patient p05: workload = 2, min skill = 1
+			Patient p18: workload = 2, min skill = 0
+	Roster 35: Maximum workload = 15 Assigned workload = 8
+		Room r0: 
+			Patient p23: workload = 2, min skill = 1
+			Patient p05: workload = 2, min skill = 0
+			Patient p18: workload = 1, min skill = 1
+		Room r2: 
+			Patient p00: workload = 2, min skill = 0
+			Patient p07: workload = 1, min skill = 1
+	Roster 39: Maximum workload = 5 Assigned workload = 5
+		Room r0: 
+			Patient p05: workload = 2, min skill = 1
+			Patient p18: workload = 3, min skill = 2
+	=> Skill difference = 0
+
+Nurse n05: Skill level 0
+	Roster 7: Maximum workload = 10 Assigned workload = 4
+		Room r3: 
+			Patient p11: workload = 2, min skill = 0
+			Patient p17: workload = 2, min skill = 1
+	Roster 14: Maximum workload = 10 Assigned workload = 2
+		Room r2: 
+			Patient p26: workload = 1, min skill = 0
+			Patient p27: workload = 1, min skill = 0
+	Roster 19: Maximum workload = 10 Assigned workload = 6
+		Room r2: 
+			Patient p26: workload = 3, min skill = 2
+			Patient p27: workload = 1, min skill = 2
+		Room r3: 
+			Patient p11: workload = 2, min skill = 2
+	Roster 23: Maximum workload = 10 Assigned workload = 9
+		Room r0: 
+			Patient p22: workload = 2, min skill = 0
+			Patient p23: workload = 2, min skill = 0
+		Room r2: 
+			Patient p26: workload = 1, min skill = 0
+			Patient p27: workload = 2, min skill = 0
+		Room r3: 
+			Patient p11: workload = 1, min skill = 0
+			Patient p19: workload = 1, min skill = 0
+	Roster 26: Maximum workload = 10 Assigned workload = 7
+		Room r0: 
+			Patient p22: workload = 1, min skill = 1
+			Patient p23: workload = 1, min skill = 0
+			Patient p05: workload = 2, min skill = 1
+		Room r3: 
+			Patient p19: workload = 2, min skill = 0
+			Patient p08: workload = 1, min skill = 0
+	Roster 33: Maximum workload = 10 Assigned workload = 6
+		Room r3: 
+			Patient p08: workload = 3, min skill = 0
+			Patient p12: workload = 3, min skill = 0
+	Roster 36: Maximum workload = 10 Assigned workload = 6
+		Room r3: 
+			Patient p08: workload = 3, min skill = 1
+			Patient p12: workload = 3, min skill = 0
+	=> Skill difference = 10
+
+Nurse n06: Skill level 1
+	Roster 3: Maximum workload = 12 Assigned workload = 4
+		Room r0: 
+			Patient a1: workload = 1, min skill = 1
+			Patient a2: workload = 3, min skill = 1
+	Roster 8: Maximum workload = 12 Assigned workload = 3
+		Room r0: 
+			Patient p10: workload = 1, min skill = 0
+			Patient p15: workload = 2, min skill = 1
+	Roster 12: Maximum workload = 12 Assigned workload = 12
+		Room r0: 
+			Patient p10: workload = 2, min skill = 2
+			Patient p15: workload = 3, min skill = 0
+			Patient p14: workload = 2, min skill = 1
+		Room r1: 
+			Patient p21: workload = 3, min skill = 1
+			Patient p03: workload = 2, min skill = 0
+	Roster 16: Maximum workload = 12 Assigned workload = 11
+		Room r0: 
+			Patient p15: workload = 3, min skill = 2
+			Patient p14: workload = 3, min skill = 0
+		Room r3: 
+			Patient p11: workload = 2, min skill = 1
+			Patient p17: workload = 3, min skill = 0
+	Roster 21: Maximum workload = 12 Assigned workload = 11
+		Room r0: 
+			Patient p22: workload = 3, min skill = 2
+			Patient p23: workload = 2, min skill = 1
+		Room r3: 
+			Patient p19: workload = 3, min skill = 0
+			Patient p11: workload = 3, min skill = 2
+	Roster 27: Maximum workload = 12 Assigned workload = 11
+		Room r0: 
+			Patient p22: workload = 3, min skill = 1
+			Patient p23: workload = 2, min skill = 0
+			Patient p05: workload = 2, min skill = 1
+		Room r3: 
+			Patient p19: workload = 1, min skill = 2
+			Patient p08: workload = 3, min skill = 1
+	Roster 30: Maximum workload = 12 Assigned workload = 9
+		Room r2: 
+			Patient p00: workload = 2, min skill = 2
+			Patient p07: workload = 2, min skill = 1
+		Room r3: 
+			Patient p12: workload = 3, min skill = 1
+			Patient p08: workload = 2, min skill = 1
+	Roster 34: Maximum workload = 12 Assigned workload = 7
+		Room r0: 
+			Patient p23: workload = 2, min skill = 0
+			Patient p05: workload = 3, min skill = 1
+			Patient p18: workload = 2, min skill = 2
+	Roster 37: Maximum workload = 12 Assigned workload = 5
+		Room r2: 
+			Patient p00: workload = 2, min skill = 1
+			Patient p07: workload = 3, min skill = 1
+	Roster 41: Maximum workload = 12 Assigned workload = 4
+		Room r0: 
+			Patient p05: workload = 1, min skill = 0
+			Patient p18: workload = 1, min skill = 0
+		Room r2: 
+			Patient p00: workload = 2, min skill = 0
+	=> Skill difference = 7
+
+Nurse n07: Skill level 0
+	Roster 0: Maximum workload = 10 Assigned workload = 3
+		Room r0: 
+			Patient a1: workload = 1, min skill = 2
+			Patient a2: workload = 2, min skill = 0
+	Roster 27: Maximum workload = 10 Assigned workload = 4
+		Room r2: 
+			Patient p00: workload = 2, min skill = 2
+			Patient p07: workload = 2, min skill = 2
+	Roster 31: Maximum workload = 10 Assigned workload = 4
+		Room r2: 
+			Patient p00: workload = 2, min skill = 0
+			Patient p07: workload = 2, min skill = 0
+	Roster 36: Maximum workload = 10 Assigned workload = 8
+		Room r1: 
+			Patient p13: workload = 2, min skill = 0
+			Patient p24: workload = 2, min skill = 0
+		Room r2: 
+			Patient p00: workload = 2, min skill = 1
+			Patient p07: workload = 2, min skill = 2
+	Roster 40: Maximum workload = 10 Assigned workload = 5
+		Room r1: 
+			Patient p24: workload = 2, min skill = 0
+			Patient p13: workload = 3, min skill = 0
+	=> Skill difference = 9
+
+Nurse n08: Skill level 2
+	Roster 10: Maximum workload = 15 Assigned workload = 6
+		Room r2: 
+			Patient p26: workload = 2, min skill = 0
+		Room r3: 
+			Patient p11: workload = 2, min skill = 2
+			Patient p17: workload = 2, min skill = 2
+	Roster 17: Maximum workload = 15 Assigned workload = 3
+		Room r2: 
+			Patient p26: workload = 1, min skill = 0
+			Patient p27: workload = 2, min skill = 0
+	Roster 21: Maximum workload = 5 Assigned workload = 6
+		Room r1: 
+			Patient p21: workload = 2, min skill = 2
+		Room r2: 
+			Patient p26: workload = 3, min skill = 2
+			Patient p27: workload = 1, min skill = 1
+	Roster 24: Maximum workload = 5 Assigned workload = 2
+		Room r1: 
+			Patient p21: workload = 2, min skill = 0
+	Roster 28: Maximum workload = 15 Assigned workload = 9
+		Room r0: 
+			Patient p22: workload = 3, min skill = 2
+			Patient p23: workload = 3, min skill = 2
+			Patient p05: workload = 3, min skill = 2
+	Roster 32: Maximum workload = 15 Assigned workload = 2
+		Room r1: 
+			Patient p24: workload = 2, min skill = 0
+	Roster 37: Maximum workload = 15 Assigned workload = 12
+		Room r0: 
+			Patient p23: workload = 3, min skill = 2
+			Patient p05: workload = 3, min skill = 1
+			Patient p18: workload = 2, min skill = 1
+		Room r1: 
+			Patient p24: workload = 2, min skill = 0
+			Patient p13: workload = 2, min skill = 2
+	=> Skill difference = 0
+
+Nurse n09: Skill level 2
+	Roster 4: Maximum workload = 15 Assigned workload = 5
+		Room r0: 
+			Patient a1: workload = 3, min skill = 2
+			Patient a2: workload = 2, min skill = 0
+	Roster 12: Maximum workload = 15 Assigned workload = 11
+		Room r2: 
+			Patient p27: workload = 3, min skill = 2
+			Patient p26: workload = 3, min skill = 0
+		Room r3: 
+			Patient p11: workload = 2, min skill = 0
+			Patient p17: workload = 3, min skill = 2
+	Roster 22: Maximum workload = 15 Assigned workload = 13
+		Room r0: 
+			Patient p22: workload = 3, min skill = 0
+			Patient p23: workload = 2, min skill = 0
+		Room r1: 
+			Patient p21: workload = 2, min skill = 1
+		Room r2: 
+			Patient p26: workload = 2, min skill = 1
+			Patient p27: workload = 1, min skill = 0
+		Room r3: 
+			Patient p11: workload = 1, min skill = 1
+			Patient p19: workload = 2, min skill = 0
+	Roster 38: Maximum workload = 15 Assigned workload = 5
+		Room r0: 
+			Patient p23: workload = 2, min skill = 0
+			Patient p05: workload = 2, min skill = 0
+			Patient p18: workload = 1, min skill = 1
+	=> Skill difference = 0
+
+Nurse n10: Skill level 2
+	Roster 40: Maximum workload = 15 Assigned workload = 10
+		Room r0: 
+			Patient p05: workload = 3, min skill = 2
+			Patient p18: workload = 3, min skill = 2
+		Room r2: 
+			Patient p00: workload = 2, min skill = 2
+		Room r3: 
+			Patient p12: workload = 2, min skill = 2
+	=> Skill difference = 0
+
+Nurse n11: Skill level 1
+	Roster 23: Maximum workload = 12 Assigned workload = 2
+		Room r1: 
+			Patient p21: workload = 2, min skill = 0
+	=> Skill difference = 0
+
+COSTS (weight X cost):
+RoomAgeMix.........................0 (5 X 0)
+RoomSkillLevel.....................450 (10 X 45)
+ContinuityOfCare...................133 (1 X 133)
+ExcessiveNurseWorkload.............10 (10 X 1)
+OpenOperatingTheater...............240 (30 X 8)
+SurgeonTransfer....................0 (10 X 0)
+PatientDelay.......................390 (10 X 39)
+ElectiveUnscheduledPatients........2800 (10 X 8)
+Costs: 4023
