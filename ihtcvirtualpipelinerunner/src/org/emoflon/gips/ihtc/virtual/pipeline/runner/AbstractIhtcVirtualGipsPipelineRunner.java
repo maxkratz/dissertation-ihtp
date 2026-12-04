@@ -331,12 +331,15 @@ public abstract class AbstractIhtcVirtualGipsPipelineRunner {
 		// Apply found solution
 		// Do not update the pattern matcher on purpose
 		gipsApi.getSelectedOperationDay().applyNonZeroMappings(false);
-		gipsApi.getSelectedShiftToFirstWorkload().applyNonZeroMappings(false);
-		gipsApi.getSelectedExtendingShiftToWorkload().applyNonZeroMappings(false);
-		gipsApi.getSelectedOccupantNodes().applyNonZeroMappings(false);
+//		gipsApi.getSelectedShiftToFirstWorkload().applyNonZeroMappings(false);
+//		gipsApi.getSelectedExtendingShiftToWorkload().applyNonZeroMappings(false);
+//		gipsApi.getSelectedOccupantNodes().applyNonZeroMappings(false);
+		gipsApi.applyAllBoundVariables();
 
 		// Update the pattern matcher after all rule applications once
 		gipsApi.update();
+
+		activateAllFollowingVswNodes(gipsApi, verbose);
 	}
 
 	/**
@@ -359,19 +362,48 @@ public abstract class AbstractIhtcVirtualGipsPipelineRunner {
 			m.getMatch().getVwc().setIsSelected(true);
 			m.getMatch().getVwop().setIsSelected(true);
 		});
-		gipsApi.getSelectedShiftToFirstWorkload().getNonZeroVariableMappings().forEach(m -> {
-			m.getMatch().getVsw().setIsSelected(true);
-		});
-		gipsApi.getSelectedExtendingShiftToWorkload().getNonZeroVariableMappings().forEach(m -> {
-			m.getMatch().getNextvsw().setIsSelected(true);
-		});
-		gipsApi.getSelectedOccupantNodes().getNonZeroVariableMappings().forEach(m -> {
-			m.getMatch().getVsw().setIsSelected(true);
-		});
+//		gipsApi.getSelectedShiftToFirstWorkload().getNonZeroVariableMappings().forEach(m -> {
+//			m.getMatch().getVsw().setIsSelected(true);
+//		});
+//		gipsApi.getSelectedExtendingShiftToWorkload().getNonZeroVariableMappings().forEach(m -> {
+//			m.getMatch().getNextvsw().setIsSelected(true);
+//		});
+//		gipsApi.getSelectedOccupantNodes().getNonZeroVariableMappings().forEach(m -> {
+//			m.getMatch().getVsw().setIsSelected(true);
+//		});
+		gipsApi.applyAllBoundVariables();
+
+		activateAllFollowingVswNodes(gipsApi, verbose);
 
 		final long tock = System.nanoTime();
 		if (verbose) {
 			logger.info("=> Solution application (no GT) duration: " + (tock - tick) / 1_000_000_000 + "s.");
+		}
+	}
+
+	/**
+	 * Sets all following VirtualShiftToWorkload nodes to isSelected := true, if
+	 * their root node is selected.
+	 * 
+	 * @param gipsApi GIPS API object to transform the manual model transformation
+	 *                on.
+	 * @param verbose If true, the method will print some more information about the
+	 *                duration the modification takes.
+	 */
+	private void activateAllFollowingVswNodes(final IhtcvirtualscppraGipsAPI gipsApi, final boolean verbose) {
+		Objects.requireNonNull(gipsApi);
+
+		final ResourceSet rs = gipsApi.getEMoflonApp().getModel();
+		final Root root = (Root) rs.getResources().get(0).getContents().get(0);
+
+		final long tick = System.nanoTime();
+		root.getAllPatients().parallelStream().flatMap( //
+				p -> p.getWorkloads().stream()).flatMap( //
+						w -> w.getVirtualShift().stream() //
+		).filter(vsw -> vsw.getRoot().isIsSelected()).forEach(vsw -> vsw.setIsSelected(true));
+		final long tock = System.nanoTime();
+		if (verbose) {
+			logger.info("=> Activation of following VSW nodes duration: " + 1.0 * (tock - tick) / 1_000_000_000 + "s.");
 		}
 	}
 
@@ -396,7 +428,7 @@ public abstract class AbstractIhtcVirtualGipsPipelineRunner {
 
 		final long tock = System.nanoTime();
 		if (verbose) {
-			logger.info("=> Solution application (no GT) duration: " + (tock - tick) / 1_000_000_000 + "s.");
+			logger.info("=> Solution application (no GT) duration: " + 1.0 * (tock - tick) / 1_000_000_000 + "s.");
 		}
 	}
 

@@ -14,45 +14,33 @@ config {
 // GT
 //
 
-// PRA.1: Rule that selects a VirtualShiftToWorkload-Node to be adopted in the final model.
-rule selectShiftToFirstWorkload {
+pattern findNonOccupant {
+	p : Patient
+	# p.isOccupant == false
+}
+
+pattern findOccupant {
 	p : Patient {
 		- firstWorkload -> w
 	}
-
+	
 	w : Workload {
 		- virtualShift -> vsw
-		- virtualCapacity -> vwc
 	}
-
-	vwc : VirtualWorkloadToCapacity {
-		- enables_virtualShiftToWorkload -> vsw
-	}
-
-	vsw : VirtualShiftToWorkload {
-		- requires_virtualWorkloadToCapacity -> vwc
-		.isSelected := true
-	}
+	
+	vsw : VirtualShiftToWorkload
+	
+	# p.isOccupant == true
 }
 
-// PRA.2: Rule that selects an extending VirtualShiftToWorkload-Node to be adopted in the final model.
-rule selectExtendingShiftToWorkload {
+pattern findExtendingShiftToWorkload {
 	prevvsw : VirtualShiftToWorkload {
 		- enables_virtualShiftToWorkload -> nextvsw
 	}
 
 	nextvsw : VirtualShiftToWorkload {
-		.isSelected := true
 		- requires_virtualShiftToWorkload -> prevvsw
 	}
-}
-
-// PRA.3: Rule that selects all VirtualShiftToWorkload-Nodes to be adopted in the final model if they were imported (belong to an occupant).
-rule virtualNodesForOccupant {
-	vsw : VirtualShiftToWorkload {
-		.isSelected := true
-	}
-	# vsw.preselected == true
 }
 
 // SCP.1-3: Rule that selects an operation day for a patient.
@@ -132,27 +120,6 @@ pattern roomForShift {
 	# s.shiftNo % 3 == 0
 }
 
-// Pattern that finds all patients that are assigned to a room -> first and following workloads.
-// Also holds the information which workload of a patient is assigned to which shift.
-pattern patientForRoom {
-	p : Patient {
-		- workloads -> w
-	}
-
-	s : Shift
-
-	w : Workload
-
-	vsw : VirtualShiftToWorkload {
-		- shift -> s
-		- workload -> w
-	}
-
-	r : Room {
-		- shifts -> s
-	}
-}
-
 // Pattern used in a mapping to save the information if an OT is used on a specific Day and used to make sure the Capacity of an OT is not exceeded on each day.
 // c.maxCapacity > 0 is already enforced by the preprocessing because Capacity Objects with maxCapacity <= 0 are not created.
 pattern capacityOTTuple {
@@ -213,6 +180,34 @@ pattern roomDayTuple {
 	d : Day
 }
 
+// Used in a mapping to calculate which nurse is assigned to which workload.
+pattern nurseToWorkload {
+	vsr : VirtualShiftToRoster {
+		- shift -> s
+		- roster -> ro
+	}
+
+	ro : Roster {
+		- nurse -> n
+	}
+
+	n : Nurse
+
+	s : Shift {
+		- virtualWorkload -> vsw
+	}
+
+	vsw : VirtualShiftToWorkload {
+		- workload -> w
+	}
+
+	w : Workload {
+		- patient -> p
+	}
+
+	p : Patient
+}
+
 //
 // GIPSL
 //
@@ -221,18 +216,16 @@ pattern roomDayTuple {
 // Rule Mappings
 //
 
-// PRA.1: Decides in which room a patient is admitted -> Connects the first workload to a shift.
-mapping selectedShiftToFirstWorkload to selectShiftToFirstWorkload;
-
-// PRA.2: Decides which following shifts are assigned to a patient (dependent on the room that was assigned to the first workload).
-// -> Connects all following workloads to a shift (The room is always the same and equal to the one selected in selectedShiftToFirstWorkload).
-mapping selectedExtendingShiftToWorkload to selectExtendingShiftToWorkload;
-
-// PRA.3: Adds all imported Virtual Nodes of Occupants to the model.
-mapping selectedOccupantNodes to virtualNodesForOccupant;
-
 // SCP.1-3: Decides on what day and in which OT a patient is operated on.
 mapping selectedOperationDay to selectOperationDay;
+
+//
+// Types
+//
+
+type VirtualShiftToWorkload {
+	var isSelected : EBoolean bind to isSelected
+};
 
 //
 // Utility Mappings
@@ -243,11 +236,6 @@ mapping selectedOperationDay to selectOperationDay;
 mapping countPatientsForRoom to roomForShift {
 	var patientCount : EInt
 };
-
-// Mapping for all assigned patients. (occupants and new patients for each workload (first + following)).
-// penalizedSkillDiff: maximum of 0 and the calculated difference between the skill level of a nurse and
-// the workload she is assigned to.
-mapping assignedPatientsToRoom to patientForRoom;
 
 // Mapping that holds the information if a specific gender is assigned to a room on a specific day.
 mapping assignedGenderToRoomOnShift to genderRoomShift;
@@ -273,8 +261,10 @@ mapping surgeonPenalizedOTs to surgeonOpTimeTuple {
 mapping ageGroupsInRoom to ageGroupsRoomDay {
 	var maxAgeGroup : EBoolean
 	var minAgeGroup : EBoolean
-	var noSmallerAgeGroup : EBoolean
+	// True if the patient of the current match has the greatest age group in that room.
 	var noGreaterAgeGroup : EBoolean
+	// True if the patient of the current match has the smallest age group in that room.
+	var noSmallerAgeGroup : EBoolean
 };
 
 //
@@ -289,8 +279,8 @@ constraint with roomForShift {
 
 // Utility Constraint U3: saves the information if a gender is assigned to a room on a specific day.
 constraint with assignedGenderToRoomOnShift {
-	mappings.assignedPatientsToRoom->join((s, s))->filter(element.nodes.p.gender == context.nodes.g.name)->sum(element.value) >= 1
-	<==> // <==>
+	types.VirtualShiftToWorkload->join((shift,s))->filter(element.workload.patient.gender == context.nodes.g.name)->sum(element.root.variables.isSelected) >= 1
+	<==>
 	context.value == 1
 }
 
@@ -324,10 +314,7 @@ constraint with capacityOTTuple {
 
 // H5: Mandatory versus optional patients: All mandatory patients must be admitted within the
 // scheduling period, whereas optional patients may be postponed to future scheduling periods.
-// The addition only works because other constraints enforce that the individual sums have to be <= 1.
 constraint with mandatoryPatients {
-	mappings.selectedShiftToFirstWorkload->join((p, p))->sum(element.value) == 1
-	&
 	mappings.selectedOperationDay->join((p, p))->sum(element.value) == 1
 }
 
@@ -346,8 +333,6 @@ constraint with mandatoryPatients {
 constraint with countPatientsForRoom {
 	 context.variables.patientCount <= context.nodes.r.beds
 }
-
-/* --------------------------------------------------------------------------------------------------------------------- */
 
 //
 // Other Constraints
@@ -376,77 +361,57 @@ constraint with Patient {
 
 // R3: A patient cannot be assigned to more than one "first" shift.
 constraint with Patient {
-	mappings.selectedShiftToFirstWorkload->join(p)->sum(element.value) <= 1
+	context.firstWorkload.virtualShift->sum(element.root.variables.isSelected) <= 1
 }
 
 //
 // Virtual Constraints
 //
 
-// V1: All virtual nodes of occupants are selected.
-constraint with selectedOccupantNodes {
-	context.value == 1
+// V1: The first virtual node of occupants gets selected
+constraint with findOccupant {
+	context.nodes.vsw.root.variables.isSelected == 1
 }
 
 // V2.1: The virtual Node "VirtualWorkloadToShift" can only be added to the final model if
 // the required Node "VirtualWorkloadToCapacity" is also selected (isSelected = true).
-constraint with selectedShiftToFirstWorkload {
-	context.value == 1
-	==> // ==>
-	mappings.selectedOperationDay->join((vwc, vwc))->sum(element.value) == 1
+pattern firstVsw {
+	p : Patient {
+		- firstWorkload -> w
+	}
+
+	w : Workload {
+		- virtualShift -> vsw
+	}
+
+	vsw : VirtualShiftToWorkload
+
+	# p.isOccupant == false
+}
+constraint with firstVsw {
+	context.nodes.vsw.root.variables.isSelected == 1
+	==> 
+	mappings.selectedOperationDay->join((w, w))->sum(element.value) == 1
 }
 
 // V2.2:  The virtual Node "VirtualWorkloadToCapacity" can only be added to the final model if
-// the the corresponding patient is also assigned to a room.
+// the the corresponding patient is also assigned to a room
 constraint with selectedOperationDay {
 	context.value == 1
-	==> // ==>
-	mappings.selectedShiftToFirstWorkload->join((vwc, vwc))->sum(element.value) == 1
-}
-
-// V3: The stay of a patient can be extended by selecting a following Node "VirtualWorkloadToShift"
-// that is connected to the previous links between the patients workloads to shifts.
-// The following node can only be selected if the previous is already set to true.
-constraint with selectedExtendingShiftToWorkload {
-	context.value == 1
-	<==> // <==>
-	[
-		mappings.selectedExtendingShiftToWorkload->join((nextvsw, prevvsw))->sum(element.value) == 1
-		|
-		mappings.selectedShiftToFirstWorkload->join((vsw, prevvsw))->sum(element.value) == 1
-	]
+	==>
+	types.VirtualShiftToWorkload->join((workload, w))->filter(element.shift.shiftNo / 3 == context.nodes.c.day)->sum(element.root.variables.isSelected) == 1
 }
 
 //
 // Utility constraints needed in multiple places
 //
 
-// U1: Sets the mapping variable to 1 if a patient is assigned to a specific room for a specific day.
-// This occurs if one of the following criteria is met: They are mutually exclusive
-// 1. The patient is assigned to a room (First workload) -> selectedShiftToFirstWorkload.
-// 2. The patients stay is extended. The room does not change -> selectedExtendingShiftToWorkload.
-// 3. The patient is an occupant -> All his virtual Nodes are selected -> selectedOccupantNodes.
-// The amount of matches can be reduced by only checking for the morning shifts.
-// Used as primary mapping for the information on patients in rooms for every shift.
-// Needed for constraints: U1(H1), U2(H7, H8), U8(S1), U11+U12(S2), U13.
-constraint with assignedPatientsToRoom {
-	context.value == 1
-	<==> // <==>
-	[
-		mappings.selectedShiftToFirstWorkload->join((vsw, vsw))->sum(element.value) == 1
-		|
-		mappings.selectedExtendingShiftToWorkload->join((nextvsw, vsw))->sum(element.value) == 1
-		|
-		mappings.selectedOccupantNodes->join((vsw, vsw))->sum(element.value) == 1	
-	]
-}
-
 // U2: counts how many patients are currently assigned to each room.
 // Needed for constraints: H7, H8.
 constraint with countPatientsForRoom {
 	context.variables.patientCount
 	==
-	mappings.assignedPatientsToRoom->join((s, s))->sum(element.value)
+	types.VirtualShiftToWorkload->join((shift,s))->sum(element.root.variables.isSelected)
 }
 
 //
@@ -465,21 +430,27 @@ function calculateAgeDifference with roomDayTuple {
 // U8: sets the mapping to true if the ageGroup is present in the room on a specific day.
 constraint with ageGroupsInRoom {
 	context.value == 1
-	<==> // <==>
-	mappings.assignedPatientsToRoom->join((r, r))->filter(element.nodes.s.shiftNo == context.nodes.d.number * 3 & element.nodes.p.ageGroup == context.nodes.ag.group)->sum(element.value) >= 1
+	<==>
+	types.VirtualShiftToWorkload->filter(
+		element.shift.room == context.nodes.r &
+		element.shift.shiftNo == context.nodes.d.number * 3 &
+		element.workload.patient.ageGroup == context.nodes.ag.group
+	)->sum(element.root.variables.isSelected) >= 1
 }
 
-// U17: Sets a auxiliary mapping for expressing U9 without a boolean equivalence.
+// U17: Sets an auxiliary variable for expressing U9 without a boolean equivalence.
 constraint with ageGroupsInRoom {
 	context.variables.noSmallerAgeGroup == 1
-	<==> // <==>
-	mappings.ageGroupsInRoom->join((r, r), (d, d))->filter(element.nodes.ag.group < context.nodes.ag.group)->sum(element.value) == 0
+	<==>
+	mappings.ageGroupsInRoom->join((r, r), (d, d))->filter(
+		element.nodes.ag.group < context.nodes.ag.group
+	)->sum(element.value) == 0
 }
 
 // U9: Sets the variable to true if the age group is the smallest in the room on that day.
 constraint with ageGroupsInRoom {
 	context.variables.minAgeGroup == 1
-	<==> // <==>
+	<==>
 	[
 		context.value == 1
 		&
@@ -487,21 +458,23 @@ constraint with ageGroupsInRoom {
 	]
 }
 
-// U18: Sets a auxiliary mapping for expressing U10 without a boolean equivalence.
+// U18: Sets an auxiliary variable for expressing U10 without a boolean equivalence.
 constraint with ageGroupsInRoom {
 	context.variables.noGreaterAgeGroup == 1
-	<==> // <==>
-	mappings.ageGroupsInRoom->join((r, r), (d, d))->filter(element.nodes.ag.group > context.nodes.ag.group)->sum(element.value) == 0
+	<==>
+	mappings.ageGroupsInRoom->join((r, r), (d, d))->filter(
+		element.nodes.ag.group > context.nodes.ag.group
+	)->sum(element.value) == 0
 }
 
-// U10: Sets the variable to true if the age group is the biggest in the room on that day.
+// U10: Sets the variable to true if the age group is the greatest in the room on that day.
 constraint with ageGroupsInRoom {
- 	context.variables.maxAgeGroup == 1
- 	<==> // <==>
- 	[
- 		context.value == 1
- 		&
- 		context.variables.noGreaterAgeGroup == 1
+	context.variables.maxAgeGroup == 1
+	<==>
+	[
+		context.value == 1
+		&
+		context.variables.noGreaterAgeGroup == 1
 	]
 }
 
@@ -515,7 +488,7 @@ function calculateOpenOTs with Day {
 // U4: sets the mapping to true if there is at least one surgery assigned to the OT on that day.
 constraint with openOTs {
 	mappings.selectedOperationDay->join((c, c))->sum(element.value) >= 1
-	<==> // ==>
+	<==>
 	context.value == 1
 }
 
@@ -529,7 +502,7 @@ function calculateOTsPerSurgeon with surgeonPenalizedOTs {
 // U5: sets the mapping to true if the surgeon operates in the OT on that day.
 constraint with surgeonInOT {
 	context.value == 1
-	<==> // <==>
+	<==>
 	mappings.selectedOperationDay->join((opTime, op), (relatedOT, inOT))->sum(element.value) >= 1
 }
 
@@ -547,15 +520,15 @@ constraint with surgeonPenalizedOTs {
 /* --------------------------------------------------------------------------------------------------------------------- */
 
 // S7: The number of days between a patient's release date and their actual date of admission should be minimized.
-function calculateWaitTime with selectedShiftToFirstWorkload {
-	((context.nodes.vsw.shift.shiftNo / 3) - context.nodes.p.earliestDay) * context.value
+function calculateWaitTime with findNonOccupant {
+	types.VirtualShiftToWorkload->filter(element.workload == context.nodes.p.firstWorkload)->sum(((element.shift.shiftNo / 3) - context.nodes.p.earliestDay) * element.root.variables.isSelected)
 }
 
 /* --------------------------------------------------------------------------------------------------------------------- */
 
-// S8: The number of not admitted optional patients should be minimized.
+// S8: The number of not admitted optional patients should be minimized
 function calculateNotAssignedOptionalPatients with optionalPatients {
-	1 - mappings.selectedShiftToFirstWorkload->join((p, p))->sum(element.value)
+	1 - types.VirtualShiftToWorkload->filter(element.workload == context.nodes.p.firstWorkload)->sum(element.root.variables.isSelected)
 }
 
 /* --------------------------------------------------------------------------------------------------------------------- */
