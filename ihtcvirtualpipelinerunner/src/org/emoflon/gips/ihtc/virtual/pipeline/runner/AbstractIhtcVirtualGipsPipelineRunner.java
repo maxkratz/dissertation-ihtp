@@ -331,9 +331,10 @@ public abstract class AbstractIhtcVirtualGipsPipelineRunner {
 		// Apply found solution
 		// Do not update the pattern matcher on purpose
 		gipsApi.getSelectedOperationDay().applyNonZeroMappings(false);
-		gipsApi.getSelectedShiftToFirstWorkload().applyNonZeroMappings(false);
-		gipsApi.getSelectedExtendingShiftToWorkload().applyNonZeroMappings(false);
-		gipsApi.getSelectedOccupantNodes().applyNonZeroMappings(false);
+//		gipsApi.getSelectedShiftToFirstWorkload().applyNonZeroMappings(false);
+//		gipsApi.getSelectedExtendingShiftToWorkload().applyNonZeroMappings(false);
+//		gipsApi.getSelectedOccupantNodes().applyNonZeroMappings(false);
+		gipsApi.applyAllBoundVariables();
 
 		// Update the pattern matcher after all rule applications once
 		gipsApi.update();
@@ -359,15 +360,16 @@ public abstract class AbstractIhtcVirtualGipsPipelineRunner {
 			m.getMatch().getVwc().setIsSelected(true);
 			m.getMatch().getVwop().setIsSelected(true);
 		});
-		gipsApi.getSelectedShiftToFirstWorkload().getNonZeroVariableMappings().forEach(m -> {
-			m.getMatch().getVsw().setIsSelected(true);
-		});
-		gipsApi.getSelectedExtendingShiftToWorkload().getNonZeroVariableMappings().forEach(m -> {
-			m.getMatch().getNextvsw().setIsSelected(true);
-		});
-		gipsApi.getSelectedOccupantNodes().getNonZeroVariableMappings().forEach(m -> {
-			m.getMatch().getVsw().setIsSelected(true);
-		});
+//		gipsApi.getSelectedShiftToFirstWorkload().getNonZeroVariableMappings().forEach(m -> {
+//			m.getMatch().getVsw().setIsSelected(true);
+//		});
+//		gipsApi.getSelectedExtendingShiftToWorkload().getNonZeroVariableMappings().forEach(m -> {
+//			m.getMatch().getNextvsw().setIsSelected(true);
+//		});
+//		gipsApi.getSelectedOccupantNodes().getNonZeroVariableMappings().forEach(m -> {
+//			m.getMatch().getVsw().setIsSelected(true);
+//		});
+		gipsApi.applyAllBoundVariables();
 
 		final long tock = System.nanoTime();
 		if (verbose) {
@@ -390,9 +392,10 @@ public abstract class AbstractIhtcVirtualGipsPipelineRunner {
 		// Apply found solution
 		final long tick = System.nanoTime();
 
-		gipsApi.getSelectedShiftToRoster().getNonZeroVariableMappings().forEach(m -> {
-			m.getMatch().getVsr().setIsSelected(true);
-		});
+//		gipsApi.getSelectedShiftToRoster().getNonZeroVariableMappings().forEach(m -> {
+//			m.getMatch().getVsr().setIsSelected(true);
+//		});
+		gipsApi.applyAllBoundVariables();
 
 		final long tock = System.nanoTime();
 		if (verbose) {
