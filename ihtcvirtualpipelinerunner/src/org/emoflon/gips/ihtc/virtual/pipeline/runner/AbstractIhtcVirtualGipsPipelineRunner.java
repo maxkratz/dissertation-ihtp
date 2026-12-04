@@ -5,9 +5,12 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
@@ -35,6 +38,8 @@ import org.graphstream.graph.ElementNotFoundException;
 import com.gurobi.gurobi.GRBException;
 
 import ihtcvirtualmetamodel.Root;
+import ihtcvirtualmetamodel.Shift;
+import ihtcvirtualmetamodel.VirtualShiftToRoster;
 import ihtcvirtualmetamodel.importexport.JsonToModelLoader;
 import ihtcvirtualmetamodel.importexport.ModelToJsonExporter;
 import ihtcvirtualnpa.api.gips.IhtcvirtualnpaGipsAPI;
@@ -340,6 +345,7 @@ public abstract class AbstractIhtcVirtualGipsPipelineRunner {
 		gipsApi.update();
 
 		activateAllFollowingVswNodes(gipsApi, verbose);
+		removeNonNecessaryVsrNodes(gipsApi, verbose);
 	}
 
 	/**
@@ -374,6 +380,7 @@ public abstract class AbstractIhtcVirtualGipsPipelineRunner {
 		gipsApi.applyAllBoundVariables();
 
 		activateAllFollowingVswNodes(gipsApi, verbose);
+		removeNonNecessaryVsrNodes(gipsApi, verbose);
 
 		final long tock = System.nanoTime();
 		if (verbose) {
@@ -404,6 +411,54 @@ public abstract class AbstractIhtcVirtualGipsPipelineRunner {
 		final long tock = System.nanoTime();
 		if (verbose) {
 			logger.info("=> Activation of following VSW nodes duration: " + 1.0 * (tock - tick) / 1_000_000_000 + "s.");
+		}
+	}
+
+	/**
+	 * Removes all VirtualShiftToRoster nodes that are connected to an empty room.
+	 * 
+	 * @param gipsApi GIPS API object to transform the manual model transformation
+	 *                on.
+	 * @param verbose If true, the method will print some more information about the
+	 *                duration the modification takes.
+	 */
+	private void removeNonNecessaryVsrNodes(final IhtcvirtualscppraGipsAPI gipsApi, final boolean verbose) {
+		Objects.requireNonNull(gipsApi);
+
+		final ResourceSet rs = gipsApi.getEMoflonApp().getModel();
+		final Root root = (Root) rs.getResources().get(0).getContents().get(0);
+
+		final long tick = System.nanoTime();
+
+		// Find all non-empty shifts, i.e., rooms in which at least one patient stays
+		// within a specific shift
+		final Set<Shift> nonEmptyShifts = Collections.synchronizedSet(new HashSet<>());
+		root.getAllPatients().parallelStream().flatMap( //
+				p -> p.getWorkloads().stream()).flatMap( //
+						w -> w.getVirtualShift().stream() //
+		).filter(vsw -> vsw.getRoot().isIsSelected()).forEach(vsw -> nonEmptyShifts.add(vsw.getShift()));
+
+		// Traverse all nurses/rosters and delete all VSR nodes that correspond to an
+		// empty shift node
+		root.getAllNurses().parallelStream().forEach(n -> {
+			n.getRosters().forEach(r -> {
+				final Set<VirtualShiftToRoster> candidates = Collections
+						.synchronizedSet(new HashSet<VirtualShiftToRoster>());
+
+				r.getVirtualShift().forEach(vsr -> {
+					if (!nonEmptyShifts.contains(vsr.getShift())) {
+						candidates.add(vsr);
+					}
+				});
+
+				candidates.forEach(vsr -> r.getVirtualShift().remove(vsr));
+			});
+		});
+
+		final long tock = System.nanoTime();
+		if (verbose) {
+			logger.info(
+					"=> Removal of non-necessary VSR nodes duration: " + 1.0 * (tock - tick) / 1_000_000_000 + "s.");
 		}
 	}
 
