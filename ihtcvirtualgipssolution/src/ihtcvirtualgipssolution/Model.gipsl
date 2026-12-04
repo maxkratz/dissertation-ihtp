@@ -386,18 +386,9 @@ constraint with countPatientsForRoom {
 		)->sum(element.variables.isSelected) == 1
 	]
 }
- 
-constraint with countPatientsForRoom {
-  	// A room can only be assigned to 1 or 0 nurses for each shift 
-	types.VirtualShiftToRoster->join((shift, s))->sum(element.variables.isSelected) <= 1
-	&
-	types.VirtualShiftToRoster->filter(element.shift.room == context.nodes.r //
-		& element.shift.shiftNo == context.nodes.s.shiftNo + 1 //
-	)->sum(element.variables.isSelected) <= 1
-	&
-	types.VirtualShiftToRoster->filter(element.shift.room == context.nodes.r //
-		& element.shift.shiftNo == context.nodes.s.shiftNo + 2 //
-	)->sum(element.variables.isSelected) <= 1
+
+constraint with Shift {
+	types.VirtualShiftToRoster->filter(element.shift == context)->sum(element.variables.isSelected) <= 1
 }
 
 
