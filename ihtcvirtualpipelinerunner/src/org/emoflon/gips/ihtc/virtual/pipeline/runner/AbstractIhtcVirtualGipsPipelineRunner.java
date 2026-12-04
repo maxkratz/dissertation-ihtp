@@ -392,10 +392,9 @@ public abstract class AbstractIhtcVirtualGipsPipelineRunner {
 		// Apply found solution
 		final long tick = System.nanoTime();
 
-//		gipsApi.getSelectedShiftToRoster().getNonZeroVariableMappings().forEach(m -> {
-//			m.getMatch().getVsr().setIsSelected(true);
-//		});
-		gipsApi.applyAllBoundVariables();
+		gipsApi.getSelectedShiftToRoster().getNonZeroVariableMappings().forEach(m -> {
+			m.getMatch().getVsr().setIsSelected(true);
+		});
 
 		final long tock = System.nanoTime();
 		if (verbose) {
