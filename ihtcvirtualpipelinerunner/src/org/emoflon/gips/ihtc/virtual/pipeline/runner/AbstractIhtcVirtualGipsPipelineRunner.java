@@ -39,7 +39,11 @@ import com.gurobi.gurobi.GRBException;
 
 import ihtcvirtualmetamodel.Root;
 import ihtcvirtualmetamodel.Shift;
+import ihtcvirtualmetamodel.VirtualOpTimeToCapacity;
 import ihtcvirtualmetamodel.VirtualShiftToRoster;
+import ihtcvirtualmetamodel.VirtualShiftToWorkload;
+import ihtcvirtualmetamodel.VirtualWorkloadToCapacity;
+import ihtcvirtualmetamodel.VirtualWorkloadToOpTime;
 import ihtcvirtualmetamodel.importexport.JsonToModelLoader;
 import ihtcvirtualmetamodel.importexport.ModelToJsonExporter;
 import ihtcvirtualnpa.api.gips.IhtcvirtualnpaGipsAPI;
@@ -345,7 +349,7 @@ public abstract class AbstractIhtcVirtualGipsPipelineRunner {
 		gipsApi.update();
 
 		activateAllFollowingVswNodes(gipsApi, verbose);
-		removeNonNecessaryVsrNodes(gipsApi, verbose);
+		intermediateVirtualNodeCleanup(gipsApi, verbose);
 	}
 
 	/**
@@ -380,7 +384,7 @@ public abstract class AbstractIhtcVirtualGipsPipelineRunner {
 		gipsApi.applyAllBoundVariables();
 
 		activateAllFollowingVswNodes(gipsApi, verbose);
-		removeNonNecessaryVsrNodes(gipsApi, verbose);
+		intermediateVirtualNodeCleanup(gipsApi, verbose);
 
 		final long tock = System.nanoTime();
 		if (verbose) {
@@ -412,6 +416,25 @@ public abstract class AbstractIhtcVirtualGipsPipelineRunner {
 		if (verbose) {
 			logger.info("=> Activation of following VSW nodes duration: " + 1.0 * (tock - tick) / 1_000_000_000 + "s.");
 		}
+	}
+
+	/**
+	 * Removes non necessary virtual nodes within the model.
+	 * 
+	 * @param gipsApi GIPS API object to transform the manual model transformation
+	 *                on.
+	 * @param verbose If true, the method will print some more information about the
+	 *                duration the modification takes.
+	 */
+	private void intermediateVirtualNodeCleanup(final IhtcvirtualscppraGipsAPI gipsApi, final boolean verbose) {
+		Objects.requireNonNull(gipsApi);
+		removeNonNecessaryVsrNodes(gipsApi, verbose);
+//		removeNonNecessaryVirtualOpNodes(gipsApi, verbose);
+		// TODO: Commenting-in the method call above breaks the Java-based model
+		// validation, because somehow the required VirtualWorkloadToCapacity objects of
+		// VirtualShiftToWorkload nodes are removed. I do not know why.
+		removeNonNecessaryVswNodes(gipsApi, verbose);
+		removeNonNecessaryVwopNodes(gipsApi, verbose);
 	}
 
 	/**
@@ -459,6 +482,119 @@ public abstract class AbstractIhtcVirtualGipsPipelineRunner {
 		if (verbose) {
 			logger.info(
 					"=> Removal of non-necessary VSR nodes duration: " + 1.0 * (tock - tick) / 1_000_000_000 + "s.");
+		}
+	}
+
+	/**
+	 * Removes all VirtualOpTimeToCapacity and VirtualWorkloadToCapacity nodes that
+	 * were not selected beforehand.
+	 * 
+	 * @param gipsApi GIPS API object to transform the manual model transformation
+	 *                on.
+	 * @param verbose If true, the method will print some more information about the
+	 *                duration the modification takes.
+	 */
+	private void removeNonNecessaryVirtualOpNodes(final IhtcvirtualscppraGipsAPI gipsApi, final boolean verbose) {
+		Objects.requireNonNull(gipsApi);
+
+		final ResourceSet rs = gipsApi.getEMoflonApp().getModel();
+		final Root root = (Root) rs.getResources().get(0).getContents().get(0);
+
+		final long tick = System.nanoTime();
+
+		root.getAllOTs().parallelStream().forEach(ot -> {
+			ot.getCapacities().forEach(c -> {
+				final Set<VirtualOpTimeToCapacity> optcCandidates = new HashSet<VirtualOpTimeToCapacity>();
+				c.getVirtualOpTime().forEach(vop -> {
+					if (!vop.isIsSelected()) {
+						optcCandidates.add(vop);
+					}
+				});
+				c.getVirtualOpTime().removeAll(optcCandidates);
+				final Set<VirtualWorkloadToCapacity> vwcCandidates = new HashSet<VirtualWorkloadToCapacity>();
+				c.getVirtualWorkload().forEach(vwc -> {
+					if (!vwc.isIsSelected()) {
+						vwcCandidates.add(vwc);
+					}
+				});
+				c.getVirtualWorkload().removeAll(vwcCandidates);
+			});
+		});
+
+		final long tock = System.nanoTime();
+		if (verbose) {
+			logger.info("=> Removal of non-necessary virtual OP nodes duration: " + 1.0 * (tock - tick) / 1_000_000_000
+					+ "s.");
+		}
+	}
+
+	/**
+	 * Removes all VirtualShiftToWorkload nodes that were not selected beforehand.
+	 * 
+	 * @param gipsApi GIPS API object to transform the manual model transformation
+	 *                on.
+	 * @param verbose If true, the method will print some more information about the
+	 *                duration the modification takes.
+	 */
+	private void removeNonNecessaryVswNodes(final IhtcvirtualscppraGipsAPI gipsApi, final boolean verbose) {
+		Objects.requireNonNull(gipsApi);
+
+		final ResourceSet rs = gipsApi.getEMoflonApp().getModel();
+		final Root root = (Root) rs.getResources().get(0).getContents().get(0);
+
+		final long tick = System.nanoTime();
+
+		root.getAllRooms().parallelStream().forEach(r -> {
+			r.getShifts().forEach(s -> {
+				final Set<VirtualShiftToWorkload> candidates = new HashSet<VirtualShiftToWorkload>();
+				s.getVirtualWorkload().forEach(vsw -> {
+					if (!vsw.isIsSelected()) {
+						candidates.add(vsw);
+					}
+				});
+				s.getVirtualWorkload().removeAll(candidates);
+			});
+		});
+
+		final long tock = System.nanoTime();
+		if (verbose) {
+			logger.info("=> Removal of non-necessary virtual OP nodes duration: " + 1.0 * (tock - tick) / 1_000_000_000
+					+ "s.");
+		}
+	}
+
+	/**
+	 * Removes all VirtualWorkloadToOpTime nodes that were not selected beforehand.
+	 * 
+	 * @param gipsApi GIPS API object to transform the manual model transformation
+	 *                on.
+	 * @param verbose If true, the method will print some more information about the
+	 *                duration the modification takes.
+	 */
+	private void removeNonNecessaryVwopNodes(final IhtcvirtualscppraGipsAPI gipsApi, final boolean verbose) {
+		Objects.requireNonNull(gipsApi);
+
+		final ResourceSet rs = gipsApi.getEMoflonApp().getModel();
+		final Root root = (Root) rs.getResources().get(0).getContents().get(0);
+
+		final long tick = System.nanoTime();
+
+		root.getAllSurgeons().parallelStream().forEach(s -> {
+			s.getOpTimes().forEach(opt -> {
+				final Set<VirtualWorkloadToOpTime> candidates = new HashSet<VirtualWorkloadToOpTime>();
+				opt.getVirtualWorkload().forEach(vwopt -> {
+					if (!vwopt.isIsSelected()) {
+						candidates.add(vwopt);
+					}
+				});
+				opt.getVirtualWorkload().removeAll(candidates);
+			});
+		});
+
+		final long tock = System.nanoTime();
+		if (verbose) {
+			logger.info("=> Removal of non-necessary virtual workload to OP nodes duration: "
+					+ 1.0 * (tock - tick) / 1_000_000_000 + "s.");
 		}
 	}
 
