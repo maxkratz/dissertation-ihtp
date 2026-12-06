@@ -67,6 +67,8 @@ pattern nurseToWorkload {
 	}
 
 	p : Patient
+	
+	# vsw.isSelected == true
 }
 
 // Used to filter for the amount of different nurses assigned to each patient.
