@@ -199,6 +199,20 @@ type VirtualShiftToWorkload {
 	var isSelected : EBoolean bind to isSelected
 };
 
+pattern findVirtualShiftToWorkload {
+	vsw : VirtualShiftToWorkload {
+		- shift -> s
+		- workload -> w
+	}
+	
+	s : Shift
+	
+	w : Workload
+}
+
+// Workaround mapping for faster look-ups
+mapping vswMapping to findVirtualShiftToWorkload;
+
 //
 // Utility Mappings
 //
@@ -251,7 +265,8 @@ constraint with roomForShift {
 
 // Utility Constraint U3: saves the information if a gender is assigned to a room on a specific day.
 constraint with assignedGenderToRoomOnShift {
-	types.VirtualShiftToWorkload->join((shift,s))->filter(element.workload.patient.gender == context.nodes.g.name)->sum(element.root.variables.isSelected) >= 1
+//	types.VirtualShiftToWorkload->join((shift,s))->filter(element.workload.patient.gender == context.nodes.g.name)->sum(element.root.variables.isSelected) >= 1
+	mappings.vswMapping->join((s,s))->filter(element.nodes.vsw.workload.patient.gender == context.nodes.g.name)->sum(element.nodes.vsw.root.variables.isSelected) >= 1
 	<==>
 	context.value == 1
 }
@@ -371,7 +386,8 @@ constraint with firstVsw {
 constraint with selectedOperationDay {
 	context.value == 1
 	==>
-	types.VirtualShiftToWorkload->join((workload, w))->filter(element.shift.shiftNo / 3 == context.nodes.c.day)->sum(element.root.variables.isSelected) == 1
+//	types.VirtualShiftToWorkload->join((workload, w))->filter(element.shift.shiftNo / 3 == context.nodes.c.day)->sum(element.root.variables.isSelected) == 1
+	mappings.vswMapping->join((w,w))->filter(element.nodes.s.shiftNo / 3 == context.nodes.c.day)->sum(element.nodes.vsw.root.variables.isSelected) == 1
 }
 
 //
@@ -383,7 +399,8 @@ constraint with selectedOperationDay {
 constraint with countPatientsForRoom {
 	context.variables.patientCount
 	==
-	types.VirtualShiftToWorkload->join((shift,s))->sum(element.root.variables.isSelected)
+//	types.VirtualShiftToWorkload->join((shift,s))->sum(element.root.variables.isSelected)
+	mappings.vswMapping->join((s,s))->sum(element.nodes.vsw.root.variables.isSelected)
 }
 
 //
