@@ -180,34 +180,6 @@ pattern roomDayTuple {
 	d : Day
 }
 
-// Used in a mapping to calculate which nurse is assigned to which workload.
-pattern nurseToWorkload {
-	vsr : VirtualShiftToRoster {
-		- shift -> s
-		- roster -> ro
-	}
-
-	ro : Roster {
-		- nurse -> n
-	}
-
-	n : Nurse
-
-	s : Shift {
-		- virtualWorkload -> vsw
-	}
-
-	vsw : VirtualShiftToWorkload {
-		- workload -> w
-	}
-
-	w : Workload {
-		- patient -> p
-	}
-
-	p : Patient
-}
-
 //
 // GIPSL
 //
