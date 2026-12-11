@@ -224,7 +224,7 @@ pattern findVirtualShiftToWorkload {
 	w : Workload
 }
 
-// Workaround mapping for faster look-ups
+// Workaround mapping for faster look-ups (using the mapping indexer)
 mapping vswMapping to findVirtualShiftToWorkload;
 
 //
@@ -279,6 +279,7 @@ constraint with roomForShift {
 
 // Utility Constraint U3: saves the information if a gender is assigned to a room on a specific day.
 constraint with assignedGenderToRoomOnShift {
+	// Workaround: replaces `types.` access with faster mapping indexer-based look-up
 //	types.VirtualShiftToWorkload->join((shift,s))->filter(element.workload.patient.gender == context.nodes.g.name)->sum(element.root.variables.isSelected) >= 1
 	mappings.vswMapping->join((s,s))->filter(element.nodes.vsw.workload.patient.gender == context.nodes.g.name)->sum(element.nodes.vsw.root.variables.isSelected) >= 1
 	<==>
@@ -400,6 +401,7 @@ constraint with firstVsw {
 constraint with selectedOperationDay {
 	context.value == 1
 	==>
+	// Workaround: replaces `types.` access with faster mapping indexer-based look-up
 //	types.VirtualShiftToWorkload->join((workload, w))->filter(element.shift.shiftNo / 3 == context.nodes.c.day)->sum(element.root.variables.isSelected) == 1
 	mappings.vswMapping->join((w,w))->filter(element.nodes.s.shiftNo / 3 == context.nodes.c.day)->sum(element.nodes.vsw.root.variables.isSelected) == 1
 }
@@ -413,6 +415,7 @@ constraint with selectedOperationDay {
 constraint with countPatientsForRoom {
 	context.variables.patientCount
 	==
+	// Workaround: replaces `types.` access with faster mapping indexer-based look-up
 //	types.VirtualShiftToWorkload->join((shift,s))->sum(element.root.variables.isSelected)
 	mappings.vswMapping->join((s,s))->sum(element.nodes.vsw.root.variables.isSelected)
 }
@@ -434,6 +437,7 @@ function calculateAgeDifference with roomDayTuple {
 constraint with ageGroupsInRoom {
 	context.value == 1
 	<==>
+	// Workaround: replaces `types.` access with faster mapping indexer-based look-up
 //	types.VirtualShiftToWorkload->filter(
 //		element.shift.room == context.nodes.r &
 //		element.shift.shiftNo == context.nodes.d.number * 3 &
@@ -528,6 +532,7 @@ constraint with surgeonPenalizedOTs {
 
 // S7: The number of days between a patient's release date and their actual date of admission should be minimized.
 function calculateWaitTime with findNonOccupant {
+	// Workaround: replaces `types.` access with faster mapping indexer-based look-up
 //	types.VirtualShiftToWorkload->filter(element.workload == context.nodes.p.firstWorkload)->sum(((element.shift.shiftNo / 3) - context.nodes.p.earliestDay) * element.root.variables.isSelected)
 	mappings.vswMapping->join((w,firstWorkload))->sum(((element.nodes.vsw.shift.shiftNo / 3) - context.nodes.p.earliestDay) * element.nodes.vsw.root.variables.isSelected)
 }
@@ -536,6 +541,7 @@ function calculateWaitTime with findNonOccupant {
 
 // S8: The number of not admitted optional patients should be minimized
 function calculateNotAssignedOptionalPatients with optionalPatients {
+	// Workaround: replaces `types.` access with faster mapping indexer-based look-up
 //	1 - types.VirtualShiftToWorkload->filter(element.workload == context.nodes.p.firstWorkload)->sum(element.root.variables.isSelected)
 	1 - mappings.vswMapping->join((w,firstWorkload))->sum(element.nodes.vsw.root.variables.isSelected)
 }
