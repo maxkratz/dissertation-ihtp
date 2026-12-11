@@ -15,7 +15,12 @@ config {
 //
 
 pattern findNonOccupant {
-	p : Patient
+	p : Patient {
+		- firstWorkload -> firstWorkload
+	}
+	
+	firstWorkload : Workload
+
 	# p.isOccupant == false
 }
 
@@ -103,7 +108,12 @@ pattern mandatoryPatients {
 
 // Pattern to find all optional patients.
 pattern optionalPatients {
-	p : Patient
+	p : Patient {
+		- firstWorkload -> firstWorkload
+	}
+	
+	firstWorkload : Workload
+	
 	# p.mandatory == false
 	# p.isOccupant == false
 }
@@ -205,7 +215,11 @@ pattern findVirtualShiftToWorkload {
 		- workload -> w
 	}
 	
-	s : Shift
+	s : Shift {
+		- room -> r
+	}
+	
+	r : Room
 	
 	w : Workload
 }
@@ -420,11 +434,15 @@ function calculateAgeDifference with roomDayTuple {
 constraint with ageGroupsInRoom {
 	context.value == 1
 	<==>
-	types.VirtualShiftToWorkload->filter(
-		element.shift.room == context.nodes.r &
-		element.shift.shiftNo == context.nodes.d.number * 3 &
-		element.workload.patient.ageGroup == context.nodes.ag.group
-	)->sum(element.root.variables.isSelected) >= 1
+//	types.VirtualShiftToWorkload->filter(
+//		element.shift.room == context.nodes.r &
+//		element.shift.shiftNo == context.nodes.d.number * 3 &
+//		element.workload.patient.ageGroup == context.nodes.ag.group
+//	)->sum(element.root.variables.isSelected) >= 1
+	mappings.vswMapping->join((r,r))->filter(
+		element.nodes.s.shiftNo == context.nodes.d.number * 3 &
+		element.nodes.w.patient.ageGroup == context.nodes.ag.group
+	)->sum(element.nodes.vsw.root.variables.isSelected) >= 1
 }
 
 // U17: Sets an auxiliary variable for expressing U9 without a boolean equivalence.
@@ -510,14 +528,16 @@ constraint with surgeonPenalizedOTs {
 
 // S7: The number of days between a patient's release date and their actual date of admission should be minimized.
 function calculateWaitTime with findNonOccupant {
-	types.VirtualShiftToWorkload->filter(element.workload == context.nodes.p.firstWorkload)->sum(((element.shift.shiftNo / 3) - context.nodes.p.earliestDay) * element.root.variables.isSelected)
+//	types.VirtualShiftToWorkload->filter(element.workload == context.nodes.p.firstWorkload)->sum(((element.shift.shiftNo / 3) - context.nodes.p.earliestDay) * element.root.variables.isSelected)
+	mappings.vswMapping->join((w,firstWorkload))->sum(((element.nodes.vsw.shift.shiftNo / 3) - context.nodes.p.earliestDay) * element.nodes.vsw.root.variables.isSelected)
 }
 
 /* --------------------------------------------------------------------------------------------------------------------- */
 
 // S8: The number of not admitted optional patients should be minimized
 function calculateNotAssignedOptionalPatients with optionalPatients {
-	1 - types.VirtualShiftToWorkload->filter(element.workload == context.nodes.p.firstWorkload)->sum(element.root.variables.isSelected)
+//	1 - types.VirtualShiftToWorkload->filter(element.workload == context.nodes.p.firstWorkload)->sum(element.root.variables.isSelected)
+	1 - mappings.vswMapping->join((w,firstWorkload))->sum(element.nodes.vsw.root.variables.isSelected)
 }
 
 /* --------------------------------------------------------------------------------------------------------------------- */
